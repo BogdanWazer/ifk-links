@@ -1,0 +1,24 @@
+{
+  "entities": {
+    "Url": {
+      "title": "Url",
+      "description": "Shortened URL mapped to an ID",
+      "type": "object",
+      "properties": {
+        "originalUrl": { "type": "string" },
+        "name": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "clicks": { "type": "integer" }
+      },
+      "required": ["originalUrl", "userId", "createdAt", "clicks"]
+    }
+  },
+  "firestore": {
+    "urls/{urlId}": {
+      "schema": { "$ref": "#/entities/Url" },
+      "description": "The URL mapping collection"
+    }
+  }
+}
